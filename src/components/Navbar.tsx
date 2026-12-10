@@ -4,10 +4,9 @@ import { BRAND } from '../data/content';
 
 interface NavbarProps {
   onOpenBooking: () => void;
-  onOpenGuide: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenGuide }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -33,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenGuide }) =>
         </a>
 
         {/* Zone 2: Clean single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#49352F]/80">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#49352F]/80">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -43,13 +42,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenGuide }) =>
               {link.name}
             </a>
           ))}
-          <button
-            onClick={onOpenGuide}
-            className="text-xs text-[#9B6D59] hover:text-[#49352F] transition-colors underline underline-offset-4 whitespace-nowrap"
-            title="Website details and instructions"
-          >
-            Site Guide
-          </button>
         </nav>
 
         {/* Zone 3: 1 primary action */}
@@ -102,15 +94,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenGuide }) =>
                 <PhoneCall className="w-4 h-4 text-[#C5A15B]" />
                 <span>Call +91 6351106634</span>
               </a>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenGuide();
-                }}
-                className="text-xs text-[#9B6D59] underline text-center"
-              >
-                View Website Management & Owner Guide
-              </button>
             </div>
           </nav>
         </div>

@@ -8,10 +8,8 @@ import { StudioLocation } from './components/StudioLocation';
 import { ContactBooking } from './components/ContactBooking';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
-import { OwnerGuideModal } from './components/OwnerGuideModal';
 
 export default function App() {
-  const [isGuideOpen, setIsGuideOpen] = useState<boolean>(false);
   const [selectedServiceForBooking, setSelectedServiceForBooking] = useState<string>('Bridal Makeup');
 
   const scrollToContact = (serviceTitle?: string) => {
@@ -25,15 +23,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#49352F] flex flex-col font-sans selection:bg-[#C5A15B]/30 selection:text-[#49352F]">
-      {/* Top Bar with One-Row 3-Zone Contract */}
+    <div className="min-h-screen bg-[#FAF7F0] text-[#49352F] flex flex-col font-sans selection:bg-[#C5A15B]/30 selection:text-[#49352F] overflow-x-hidden w-full">
+      {/* Top Bar */}
       <Navbar
         onOpenBooking={() => scrollToContact()}
-        onOpenGuide={() => setIsGuideOpen(true)}
       />
 
       {/* Main Content Sections */}
-      <main className="flex-1">
+      <main className="flex-1 w-full overflow-x-hidden">
         {/* Page 1: Hero & Highlights */}
         <Hero onBookClick={() => scrollToContact()} />
 
@@ -54,16 +51,10 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer onOpenGuide={() => setIsGuideOpen(true)} />
+      <Footer />
 
       {/* Persistent Floating WhatsApp Shortcut */}
       <FloatingWhatsApp />
-
-      {/* Owner & Website Management Guide Modal */}
-      <OwnerGuideModal
-        isOpen={isGuideOpen}
-        onClose={() => setIsGuideOpen(false)}
-      />
     </div>
   );
 }

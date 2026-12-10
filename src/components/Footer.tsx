@@ -2,11 +2,7 @@ import React from 'react';
 import { Phone, MessageCircle, Instagram, MapPin, Sparkles } from 'lucide-react';
 import { BRAND } from '../data/content';
 
-interface FooterProps {
-  onOpenGuide: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenGuide }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#49352F] text-[#FAF7F0] border-t border-[#C5A15B]/30 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenGuide }) => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Management Guide Link */}
+        {/* Bottom Bar: Copyright & Creator Credit */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#E8DCCB]/60">
           <p>© {new Date().getFullYear()} Glam_by_anjum. All rights reserved.</p>
           
@@ -100,12 +96,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenGuide }) => {
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              onClick={onOpenGuide}
-              className="text-[#DFCA98] hover:underline cursor-pointer"
-            >
-              Website Management & Publishing Instructions
-            </button>
             <span>Jamnagar, Gujarat</span>
           </div>
         </div>
