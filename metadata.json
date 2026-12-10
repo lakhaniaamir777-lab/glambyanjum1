@@ -1,0 +1,6 @@
+{
+  "name": "Glam_by_anjum",
+  "description": "Luxury makeup artist in Jamnagar, Gujarat offering bespoke bridal makeup, party glam, HD makeup, side makeup, and hairstyling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
