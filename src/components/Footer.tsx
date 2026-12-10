@@ -89,8 +89,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenGuide }) => {
         </div>
 
         {/* Bottom Bar: Copyright & Management Guide Link */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8DCCB]/60">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#E8DCCB]/60">
           <p>© {new Date().getFullYear()} Glam_by_anjum. All rights reserved.</p>
+          
+          <div className="text-center py-2 px-4 rounded-xl bg-[#FAF7F0]/5 border border-[#C5A15B]/30 text-[#DFCA98] shadow-xs">
+            <span className="font-medium tracking-wide">Made by Horizon and Aamir lakhani</span>
+            <span className="block text-[11px] text-[#E8DCCB]/80 mt-0.5">
+              Contact: <a href="https://aamirlakhaniportfolio.ai.studio" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C5A15B]">aamirlakhaniportfolio.ai.studio</a>
+            </span>
+          </div>
+
           <div className="flex items-center gap-6">
             <button
               onClick={onOpenGuide}
