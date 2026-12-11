@@ -20,14 +20,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-md border-b border-[#E8DCCB] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#home"
-          className="font-serif text-2xl sm:text-3xl tracking-tight text-[#49352F] hover:text-[#C5A15B] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2"
+          className="font-serif text-xl sm:text-2xl md:text-3xl tracking-tight text-[#49352F] hover:text-[#C5A15B] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"
         >
           <span className="font-semibold tracking-wider">GLAM</span>
-          <span className="text-[#C5A15B] font-light text-xl">by</span>
+          <span className="text-[#C5A15B] font-light text-lg">by</span>
           <span className="font-serif italic font-normal">anjum</span>
         </a>
 
@@ -44,8 +44,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Actions */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href={`tel:${BRAND.phoneRaw}`}
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#49352F] hover:text-[#C5A15B] border border-[#E8DCCB] rounded-md transition-colors whitespace-nowrap"
@@ -54,9 +54,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <span>Call Now</span>
           </a>
 
+          {/* Hidden on mobile header to prevent logo crowding / button cut, visible on tablet/desktop */}
           <button
             onClick={onOpenBooking}
-            className="px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-[#FAF7F0] bg-[#49352F] hover:bg-[#33241F] active:scale-[0.99] border border-[#C5A15B]/40 rounded-md transition-all shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden md:inline-flex px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-[#FAF7F0] bg-[#49352F] hover:bg-[#33241F] active:scale-[0.99] border border-[#C5A15B]/40 rounded-md transition-all shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
           >
             Book Appointment
           </button>
@@ -86,7 +87,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 {link.name}
               </a>
             ))}
-            <div className="pt-2 flex flex-col gap-3">
+            <div className="pt-3 flex flex-col gap-3">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenBooking();
+                }}
+                className="flex items-center justify-center gap-2 py-3 text-xs font-semibold uppercase tracking-wider text-[#FAF7F0] bg-[#49352F] rounded-md shadow-xs"
+              >
+                Book Appointment
+              </button>
               <a
                 href={`tel:${BRAND.phoneRaw}`}
                 className="flex items-center justify-center gap-2 py-2.5 text-sm font-medium border border-[#C5A15B] text-[#49352F] rounded-md"
