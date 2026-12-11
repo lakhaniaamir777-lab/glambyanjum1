@@ -1,8 +1,7 @@
 import React, { useEffect, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GalleryImage } from '../data/galleryData';
 import { PortfolioImage } from './PortfolioImage';
-import { BRAND } from '../data/content';
 
 interface LightboxProps {
   image: GalleryImage | null;
@@ -28,80 +27,49 @@ export const PortfolioLightbox: React.FC<LightboxProps> = ({ image, onClose, onP
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
       onClick={onClose}
     >
       <div
-        className="relative max-w-4xl w-full bg-[#FAF7F0] rounded-2xl overflow-hidden shadow-2xl border border-[#C5A15B]/40 flex flex-col md:flex-row max-h-[90vh]"
+        className="relative max-w-5xl w-full h-[85vh] flex items-center justify-center"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#49352F]/80 text-[#FAF7F0] hover:bg-[#49352F] transition-colors cursor-pointer"
+          className="absolute top-2 right-2 sm:-top-10 sm:right-0 z-30 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
           aria-label="Close lightbox"
         >
-          <X className="w-5 h-5" />
+          <X className="w-6 h-6" />
         </button>
 
-        {/* Previous & Next Navigation Buttons */}
+        {/* Previous Navigation Button */}
         <button
           onClick={(e) => { e.stopPropagation(); onPrev(); }}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-[#49352F]/80 text-[#FAF7F0] hover:bg-[#49352F] transition-colors cursor-pointer"
+          className="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
           aria-label="Previous image"
         >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <button
-          onClick={(e) => { e.stopPropagation(); onNext(); }}
-          className="absolute right-4 md:right-[52%] top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-[#49352F]/80 text-[#FAF7F0] hover:bg-[#49352F] transition-colors cursor-pointer"
-          aria-label="Next image"
-        >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronLeft className="w-6 h-6" />
         </button>
 
-        {/* Left Side: Image Display with object-fit: contain */}
-        <div className="md:w-1/2 bg-[#1A110E] min-h-[320px] flex items-center justify-center p-6 relative">
+        {/* Next Navigation Button */}
+        <button
+          onClick={(e) => { e.stopPropagation(); onNext(); }}
+          className="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+          aria-label="Next image"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+
+        {/* Maximized Full-Screen Photo Only */}
+        <div className="w-full h-full flex items-center justify-center p-2">
           <PortfolioImage
             src={image.src}
             alt={image.alt}
-            className="h-full border-0 bg-transparent"
-            imgClassName="object-contain"
+            className="w-full h-full max-h-[82vh] bg-transparent border-0 rounded-xl overflow-hidden flex items-center justify-center"
+            imgClassName="object-contain max-h-[82vh] w-auto mx-auto"
           />
         </div>
-
-        {/* Right Side: Metadata & Enquiry */}
-        <div className="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto space-y-6">
-          <div className="space-y-4">
-            <span className="text-xs uppercase tracking-widest text-[#9B6D59] font-medium block">
-              {image.category}
-            </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#49352F]">
-              {image.title}
-            </h3>
-            <p className="font-serif italic text-base text-[#6A5048]">
-              {image.subtitle}
-            </p>
-            <p className="text-sm text-[#49352F]/90 leading-relaxed">
-              {image.description}
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-[#E8DCCB]">
-            <a
-              href={`https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(
-                `Hello Anjum! I am interested in booking a look similar to "${image.title}" from your ${image.category} gallery. Please share availability details.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F0] bg-[#49352F] hover:bg-[#33241F] rounded-md transition-colors shadow-xs"
-            >
-              <MessageCircle className="w-4 h-4 text-[#DFCA98]" />
-              <span>Enquire Price for This Look</span>
-            </a>
-          </div>
-        </div>
-
       </div>
     </div>
   );
